@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P·NUT HOUSE — Roastery & Confiserie · Broumana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --cream: #f5edd8;
+    --gold: #c9993a;
+    --gold-light: #e8c06a;
+    --gold-pale: #f0d898;
+    --rust: #8b3a1a;
+    --cocoa: #3d2010;
+    --warm-mid: #6b4020;
+    --shell: #faf5e8;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold-light);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+    opacity: 0.6;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.35;
+  }
+
+  /* ─────────── NAV ─────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 4rem;
+    background: linear-gradient(to bottom, rgba(26,18,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.25em;
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold-light); }
+  .nav-cta {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    border: none;
+    padding: 0.65rem 1.6rem;
+    cursor: none;
+    transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ─────────── HERO ─────────── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 60%, rgba(61,32,16,0.6) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(139,58,26,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 80% 20%, rgba(201,153,58,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #0f0a04 0%, #1a1208 40%, #251608 100%);
+  }
+
+  /* Decorative circle rings */
+  .hero-rings {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,153,58,0.12);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: slowspin 40s linear infinite;
+  }
+  .hero-rings::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,153,58,0.08);
+  }
+  .hero-rings::after {
+    content: '';
+    position: absolute;
+    inset: -60px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,153,58,0.05);
+  }
+  @keyframes slowspin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  /* Nut silhouettes */
+  .nut-float {
+    position: absolute;
+    opacity: 0.06;
+    font-size: 6rem;
+    animation: floatup 12s ease-in-out infinite;
+    filter: sepia(1) saturate(2);
+  }
+  .nut-float:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; font-size: 4rem; }
+  .nut-float:nth-child(2) { top: 60%; left: 5%; animation-delay: 3s; font-size: 3rem; }
+  .nut-float:nth-child(3) { top: 20%; right: 10%; animation-delay: 1.5s; font-size: 5rem; }
+  .nut-float:nth-child(4) { top: 70%; right: 8%; animation-delay: 4s; font-size: 3.5rem; }
+  .nut-float:nth-child(5) { top: 40%; right: 3%; animation-delay: 2s; font-size: 2.5rem; }
+  @keyframes floatup {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(8deg); }
+  }
+
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: faderise 1.2s ease 0.2s both;
+  }
+  @keyframes faderise {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-top: 1px solid rgba(201,153,58,0.4);
+    border-bottom: 1px solid rgba(201,153,58,0.4);
+    padding: 0.45rem 1.5rem;
+    margin-bottom: 2.5rem;
+    animation: faderise 1.2s ease 0.5s both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    animation: faderise 1.2s ease 0.7s both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: rgba(245,237,216,0.5);
+    text-transform: uppercase;
+    margin-bottom: 3.5rem;
+    animation: faderise 1.2s ease 0.9s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    animation: faderise 1.2s ease 1.1s both;
+  }
+  .btn-primary {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cream);
+    border: 1px solid rgba(245,237,216,0.3);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.4;
+    animation: faderise 1s ease 1.5s both;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 200;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollpulse 2s ease infinite;
+  }
+  @keyframes scrollpulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ─────────── DIVIDER ─────────── */
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0 4rem;
+    opacity: 0.35;
+  }
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .ornament-divider::after {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+  .ornament-icon { color: var(--gold); font-size: 1rem; }
+
+  /* ─────────── INTRO STRIP ─────────── */
+  .intro-strip {
+    padding: 5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr 2px 1fr;
+    gap: 0;
+    border-top: 1px solid rgba(201,153,58,0.1);
+    border-bottom: 1px solid rgba(201,153,58,0.1);
+  }
+  .intro-stat {
+    text-align: center;
+    padding: 2rem 3rem;
+  }
+  .intro-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .intro-stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    font-weight: 200;
+  }
+  .stat-sep {
+    background: rgba(201,153,58,0.15);
+    width: 1px;
+  }
+
+  /* ─────────── STORY ─────────── */
+  .story {
+    padding: 9rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8rem;
+    align-items: center;
+  }
+  .story-visual {
+    position: relative;
+  }
+  .story-frame {
+    aspect-ratio: 4/5;
+    background: 
+      radial-gradient(ellipse at 40% 30%, rgba(139,58,26,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 80%, rgba(61,32,16,0.5) 0%, transparent 50%),
+      linear-gradient(135deg, #2a1a08 0%, #1a1208 100%);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(201,153,58,0.15);
+  }
+  .story-frame-inner {
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(201,153,58,0.08);
+  }
+  .story-frame-nuts {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    opacity: 0.15;
+    filter: sepia(1) saturate(3) brightness(0.8);
+  }
+  .story-frame-label {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    text-align: center;
+  }
+  .story-frame-label span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0.4;
+    letter-spacing: 0.1em;
+  }
+  .story-tag {
+    position: absolute;
+    top: -1.5rem;
+    right: -1.5rem;
+    width: 90px; height: 90px;
+    background: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(12deg);
+  }
+  .story-tag span:first-child {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .story-tag span:last-child {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--cocoa);
+    text-transform: uppercase;
+  }
+
+  .story-text {}
+  .story-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .story-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+  .story-heading em { font-style: italic; color: var(--gold-light); }
+  .story-body {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    opacity: 0.65;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .story-sig {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    opacity: 0.7;
+    margin-top: 2rem;
+  }
+
+  /* ─────────── PRODUCTS ─────────── */
+  .products {
+    padding: 8rem 4rem;
+    background: linear-gradient(to bottom, var(--ink) 0%, #0d0804 50%, var(--ink) 100%);
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 200;
+    display: block;
+    margin-bottom: 1.2rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #221408 0%, #180e05 100%);
+    overflow: hidden;
+    cursor: none;
+    group: true;
+    border: 1px solid rgba(201,153,58,0.08);
+    transition: border-color 0.4s;
+  }
+  .product-card:hover { border-color: rgba(201,153,58,0.3); }
+
+  .product-card-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease, opacity 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7rem;
+    opacity: 0.08;
+    filter: sepia(1) saturate(2);
+  }
+  .product-card:hover .product-card-bg { transform: scale(1.1); opacity: 0.14; }
+
+  .product-card-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 80%, rgba(201,153,58,0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover .product-card-glow { opacity: 1; }
+
+  .product-card-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+  }
+  .product-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    opacity: 0.5;
+    margin-bottom: auto;
+    padding-top: 2rem;
+  }
+  .product-icon-label {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    transition: transform 0.4s;
+  }
+  .product-card:hover .product-icon-label { transform: scale(1.15) rotate(-5deg); }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .product-desc {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    opacity: 0.45;
+    font-weight: 200;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+  .product-tag {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,153,58,0.3);
+    padding: 0.3rem 0.8rem;
+  }
+
+  /* ─────────── MARQUEE ─────────── */
+  .marquee-section {
+    padding: 3rem 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(201,153,58,0.1);
+    border-bottom: 1px solid rgba(201,153,58,0.1);
+    background: rgba(201,153,58,0.03);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 25s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 0 4rem;
+    white-space: nowrap;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0.35;
+    letter-spacing: 0.05em;
+  }
+  .marquee-dot { color: var(--gold); font-size: 0.5rem; opacity: 1; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ─────────── SPECIALS ─────────── */
+  .specials {
+    padding: 9rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .specials-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    margin-top: 5rem;
+  }
+  .special-hero-card {
+    background: linear-gradient(135deg, rgba(139,58,26,0.2) 0%, rgba(61,32,16,0.4) 100%);
+    border: 1px solid rgba(201,153,58,0.2);
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 500px;
+  }
+  .special-hero-card::before {
+    content: '🥜';
+    position: absolute;
+    font-size: 14rem;
+    top: -2rem;
+    right: -2rem;
+    opacity: 0.07;
+    filter: sepia(1) saturate(2);
+    transform: rotate(20deg);
+  }
+  .special-side {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .special-small-card {
+    background: rgba(201,153,58,0.05);
+    border: 1px solid rgba(201,153,58,0.12);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: none;
+  }
+  .special-small-card:hover {
+    border-color: rgba(201,153,58,0.3);
+    background: rgba(201,153,58,0.08);
+  }
+  .special-small-card::before {
+    content: attr(data-icon);
+    position: absolute;
+    font-size: 5rem;
+    right: 1rem;
+    bottom: 0.5rem;
+    opacity: 0.08;
+    filter: sepia(1) saturate(2);
+  }
+  .special-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+    font-weight: 200;
+  }
+  .special-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+  .special-desc {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    line-height: 1.7;
+    font-weight: 200;
+  }
+  .special-hero-card .special-title { font-size: 2.8rem; color: var(--gold-light); }
+
+  /* ─────────── REVIEWS ─────────── */
+  .reviews {
+    padding: 9rem 4rem;
+    background: 
+      radial-gradient(ellipse at 50% 50%, rgba(61,32,16,0.3) 0%, transparent 70%),
+      var(--ink);
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 5rem auto 0;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(201,153,58,0.1);
+    padding: 2.5rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: rgba(201,153,58,0.25); }
+  .review-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: var(--gold);
+    opacity: 0.12;
+    position: absolute;
+    top: -1rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+  }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+  }
+  .review-author {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    font-weight: 200;
+  }
+  .reviews-note {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.75rem;
+    opacity: 0.3;
+    letter-spacing: 0.15em;
+  }
+  .reviews-note strong {
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+
+  /* ─────────── LOCATION PROMISE ─────────── */
+  .promise {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+  .promise-left {
+    background: var(--gold);
+    padding: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .promise-left .section-eyebrow { color: var(--cocoa); }
+  .promise-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 2rem;
+  }
+  .promise-body {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--cocoa);
+    opacity: 0.85;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+  .btn-dark {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-pale);
+    background: var(--ink);
+    padding: 1rem 2rem;
+    text-decoration: none;
+    transition: background 0.3s;
+    align-self: flex-start;
+  }
+  .btn-dark:hover { background: var(--cocoa); }
+  .promise-right {
+    background: rgba(201,153,58,0.05);
+    border: 1px solid rgba(201,153,58,0.15);
+    border-left: none;
+    padding: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+  }
+  .info-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .info-icon {
+    font-size: 1.3rem;
+    opacity: 0.5;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .info-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 200;
+  }
+  .info-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    opacity: 0.8;
+  }
+  .info-value a {
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+
+  /* ─────────── FOOTER ─────────── */
+  footer {
+    padding: 5rem 4rem 3rem;
+    border-top: 1px solid rgba(201,153,58,0.1);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .footer-brand .nav-logo {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 1.2rem;
+  }
+  .footer-brand p {
+    font-size: 0.8rem;
+    opacity: 0.35;
+    line-height: 1.8;
+    font-weight: 200;
+    max-width: 260px;
+  }
+  .footer-col-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 200;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.75rem; }
+  .footer-links a {
+    font-size: 0.82rem;
+    opacity: 0.4;
+    text-decoration: none;
+    color: var(--cream);
+    transition: opacity 0.3s, color 0.3s;
+    font-weight: 200;
+  }
+  .footer-links a:hover { opacity: 0.8; color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,153,58,0.08);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .footer-bottom p {
+    font-size: 0.65rem;
+    opacity: 0.25;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 200;
+  }
+  .footer-bottom .gold-text { color: var(--gold); opacity: 0.5; }
+
+  /* ─────────── REVEAL ANIMATIONS ─────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─────────── RESPONSIVE ─────────── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .story { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; padding: 0; }
+    .specials-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .promise { grid-template-columns: 1fr; }
+    .promise-right { border-left: 1px solid rgba(201,153,58,0.15); }
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem; }
+    .intro-strip { grid-template-columns: 1fr; }
+    .stat-sep { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">P · NUT HOUSE</a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <button class="nav-cta">Order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rings"></div>
+  <span class="nut-float">🥜</span>
+  <span class="nut-float">🍫</span>
+  <span class="nut-float">🌰</span>
+  <span class="nut-float">✨</span>
+  <span class="nut-float">🫘</span>
+
+  <div class="hero-content">
+    <div class="hero-badge">Broumana · Lebanon · Est. Since the Mountain</div>
+    <h1 class="hero-title">
+      The Finest<br>
+      <em>Roastery</em>
+      in Lebanon
+    </h1>
+    <p class="hero-sub">Premium Nuts &nbsp;·&nbsp; Artisan Chocolate &nbsp;·&nbsp; Rare Confiserie</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#story" class="btn-ghost">Our Heritage</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Discover</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- INTRO STATS -->
+<div class="intro-strip">
+  <div class="intro-stat reveal">
+    <span class="intro-stat-num">40+</span>
+    <span class="intro-stat-label">Years of Roasting</span>
+  </div>
+  <div class="stat-sep"></div>
+  <div class="intro-stat reveal">
+    <span class="intro-stat-num">∞</span>
+    <span class="intro-stat-label">Loyal Customers</span>
+  </div>
+  <div class="stat-sep"></div>
+  <div class="intro-stat reveal">
+    <span class="intro-stat-num">5★</span>
+    <span class="intro-stat-label">Rated Best in Lebanon</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-visual reveal">
+    <div class="story-frame">
+      <div class="story-frame-inner"></div>
+      <div class="story-frame-nuts">🥜</div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%, rgba(139,58,26,0.35) 0%, transparent 60%),radial-gradient(ellipse at 70% 70%, rgba(201,153,58,0.1) 0%, transparent 50%);"></div>
+      <!-- Visual composition layers -->
+      <div style="position:absolute;bottom:30%;left:0;right:0;text-align:center;opacity:0.12;font-size:2.5rem;letter-spacing:0.3em;font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.5em;text-transform:uppercase;">PREMIUM · FRESH · ROASTED DAILY</div>
+      <div class="story-frame-label"><span>Roasted with love in Broumana</span></div>
+    </div>
+    <div class="story-tag">
+      <span>#1</span>
+      <span>Lebanon</span>
+    </div>
+  </div>
+  <div class="story-text reveal">
+    <div class="story-eyebrow">Our Heritage</div>
+    <h2 class="story-heading">Where the <em>mountain air</em> meets the perfect roast</h2>
+    <p class="story-body">
+      Nestled on Broumana's main road, high above Beirut, P·Nut House has been the destination for those who know that freshness is everything. Not one bag leaves our roastery without passing through hands that care deeply about what you taste.
+    </p>
+    <p class="story-body">
+      We roast daily. We select obsessively. From our legendary truffle cashews to our hand-picked pumpkin seeds — vacuum-sealed for those carrying Lebanon's flavors across the world — every product tells the story of a family devoted to excellence.
+    </p>
+    <p class="story-body">
+      Customers return from France, the Gulf, the Americas — all asking for the same thing: P·Nut House. Some legacies simply cannot be replicated.
+    </p>
+    <p class="story-sig">— A Family. A Roastery. A Lebanon Institution.</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Fresh Roasted Daily <span class="marquee-dot">◆</span> Truffle Cashews <span class="marquee-dot">◆</span> Premium Mixed Nuts <span class="marquee-dot">◆</span> Artisan Chocolate <span class="marquee-dot">◆</span> Pumpkin Seeds <span class="marquee-dot">◆</span> Pistachio Selection <span class="marquee-dot">◆</span> Vacuum Sealed <span class="marquee-dot">◆</span> Rare Imports <span class="marquee-dot">◆</span> Broumana Lebanon <span class="marquee-dot">◆</span></div>
+    <div class="marquee-item">Fresh Roasted Daily <span class="marquee-dot">◆</span> Truffle Cashews <span class="marquee-dot">◆</span> Premium Mixed Nuts <span class="marquee-dot">◆</span> Artisan Chocolate <span class="marquee-dot">◆</span> Pumpkin Seeds <span class="marquee-dot">◆</span> Pistachio Selection <span class="marquee-dot">◆</span> Vacuum Sealed <span class="marquee-dot">◆</span> Rare Imports <span class="marquee-dot">◆</span> Broumana Lebanon <span class="marquee-dot">◆</span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">What We Offer</span>
+    <h2 class="section-title">The Collection</h2>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-card-bg">🥜</div>
+      <div class="product-card-glow"></div>
+      <div class="product-card-content">
+        <span class="product-num">01</span>
+        <div class="product-icon-label">🥜</div>
+        <h3 class="product-name">Premium Peanuts</h3>
+        <p class="product-desc">Perfectly roasted, rich in flavor, consistently fresh. The product that built our legend.</p>
+        <span class="product-tag">Roasted Daily</span>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-card-bg">🍫</div>
+      <div class="product-card-glow"></div>
+      <div class="product-card-content">
+        <span class="product-num">02</span>
+        <div class="product-icon-label">🍫</div>
+        <h3 class="product-name">Artisan Chocolate</h3>
+        <p class="product-desc">An extraordinary selection — fresh, high quality, and flavors you simply cannot find anywhere else.</p>
+        <span class="product-tag">Imported Selection</span>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-card-bg">🌰</div>
+      <div class="product-card-glow"></div>
+      <div class="product-card-content">
+        <span class="product-num">03</span>
+        <div class="product-icon-label">🌰</div>
+        <h3 class="product-name">Mixed Nut Medley</h3>
+        <p class="product-desc">The finest blend of freshly roasted nuts. Tried once, craved forever.</p>
+        <span class="product-tag">House Signature</span>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-card-bg">🫘</div>
+      <div class="product-card-glow"></div>
+      <div class="product-card-content">
+        <span class="product-num">04</span>
+        <div class="product-icon-label">🫘</div>
+        <h3 class="product-name">Cashew & Pistachio</h3>
+        <p class="product-desc">Including our coveted Truffle Cashew — so exceptional it travels to France.</p>
+        <span class="product-tag">Fan Favourite</span>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-card-bg">☕</div>
+      <div class="product-card-glow"></div>
+      <div class="product-card-content">
+        <span class="product-num">05</span>
+        <div class="product-icon-label">☕</div>
+        <h3 class="product-name">Roasted Coffee</h3>
+        <p class="product-desc">Freshly roasted single-origin Lebanese coffee — the perfect companion to our nuts.</p>
+        <span class="product-tag">Fresh Roast</span>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-card-bg">🍬</div>
+      <div class="product-card-glow"></div>
+      <div class="product-card-content">
+        <span class="product-num">06</span>
+        <div class="product-icon-label">🍬</div>
+        <h3 class="product-name">Confiserie & Sweets</h3>
+        <p class="product-desc">Malban, nougat, exotic imports, candies, and cookies — a universe of indulgence.</p>
+        <span class="product-tag">Endless Variety</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section class="specials" id="specials">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">House Signatures</span>
+    <h2 class="section-title">What Makes Us <em>Legendary</em></h2>
+  </div>
+  <div class="specials-grid">
+    <div class="special-hero-card reveal">
+      <span class="special-label">Our Most Requested</span>
+      <h3 class="special-title">Truffle Cashew</h3>
+      <p class="special-desc">The product our customers carry across borders. An intoxicating combination of buttery cashew and earthy truffle — once tasted, it becomes the reason to return.</p>
+    </div>
+    <div class="special-side">
+      <div class="special-small-card reveal" data-icon="🌰">
+        <span class="special-label">Heritage Favourite</span>
+        <h4 class="special-title" style="font-size:1.5rem;">Pumpkin Seeds</h4>
+        <p class="special-desc">The best in the world — and vacuum-sealed so you can take Lebanon with you wherever you go.</p>
+      </div>
+      <div class="special-small-card reveal" data-icon="🎁">
+        <span class="special-label">Perfect Gift</span>
+        <h4 class="special-title" style="font-size:1.5rem;">Gift Boxes</h4>
+        <p class="special-desc">Curated selections beautifully packaged. For weddings, gifting, or sending Lebanon's taste abroad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">What People Say</span>
+    <h2 class="section-title">A <em>Legacy</em> of Excellence</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"My all time favorite spot in Broumana. Great family behind it. A legendary place."</p>
+      <span class="review-author">— Chef Pierre Abi Hayla, Local Guide</span>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Whenever we visit Lebanon, stopping here is an absolute must. All we ever request are the nuts and chocolate from this place."</p>
+      <span class="review-author">— Rania Adam, Local Guide</span>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Their truffle cashew are to die for. I took them all the way to France and they were absolutely perfect."</p>
+      <span class="review-author">— Hamza Ibrahim</span>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I'm obsessed with this place. Their nuts are to die for, especially the truffle cashew and pistachio. Chocolates you can't find anywhere else."</p>
+      <span class="review-author">— Gaelle Nasrallah</span>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"A legendary place. High quality nuts and a consistency for years. This is a non-commercial shop that cares for keeping the best taste."</p>
+      <span class="review-author">— Ibrahim Asmar, Local Guide</span>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Best pumpkin seeds in the world. They can also vacuum your bags so you can take them on your travels. Absolutely amazing."</p>
+      <span class="review-author">— Karim Tannir</span>
+    </div>
+  </div>
+  <p class="reviews-note">Rated <strong>5 Stars</strong> on Google · Broumana's most beloved roastery</p>
+</section>
+
+<!-- PROMISE / VISIT -->
+<section id="visit" style="padding: 5rem 0;">
+  <div class="promise">
+    <div class="promise-left reveal">
+      <span class="section-eyebrow">Our Commitment</span>
+      <h2 class="promise-title">Daily roasting.<br>Uncompromising freshness.<br>Always.</h2>
+      <p class="promise-body">We don't stockpile. We don't cut corners. Every batch is roasted fresh, every day, because we believe you taste the difference. Our products are never old, never stale — that is a promise we have kept for decades, and one we will never break.</p>
+      <a href="tel:+96171783291" class="btn-dark">Call to Order</a>
+    </div>
+    <div class="promise-right reveal">
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+          <span class="info-label">Location</span>
+          <div class="info-value">Broumana Main Road<br>Broumana, Mount Lebanon</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div>
+          <span class="info-label">Phone</span>
+          <div class="info-value"><a href="tel:+96171783291">71 / 783 291</a></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div>
+          <span class="info-label">Hours</span>
+          <div class="info-value">Open Daily<br>Morning until Evening</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🚗</div>
+        <div>
+          <span class="info-label">Parking</span>
+          <div class="info-value">Available on main road<br>A quick drive up from Beirut</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📦</div>
+        <div>
+          <span class="info-label">Vacuum Sealing</span>
+          <div class="info-value">Available for all products<br>Perfect for travel & gifting</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">P · NUT HOUSE</a>
+    <p>Broumana's legendary roastery and confiserie. Serving Lebanon and the world with freshly roasted nuts, artisan chocolate, and rare confections since we first opened our doors on the mountain.</p>
+  </div>
+  <div>
+    <div class="footer-col-title">Navigate</div>
+    <ul class="footer-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#specials">Signatures</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Products</div>
+    <ul class="footer-links">
+      <li><a href="#">Premium Nuts</a></li>
+      <li><a href="#">Truffle Cashew</a></li>
+      <li><a href="#">Chocolate</a></li>
+      <li><a href="#">Pumpkin Seeds</a></li>
+      <li><a href="#">Confiserie</a></li>
+      <li><a href="#">Gift Boxes</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Contact</div>
+    <ul class="footer-links">
+      <li><a href="tel:+96171783291">71 / 783 291</a></li>
+      <li><a href="#">Broumana Main Road</a></li>
+      <li><a href="#">Mount Lebanon</a></li>
+      <li><a href="#">Open Daily</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2024 P·Nut House Roastery &amp; Confiserie · Broumana, Lebanon</p>
+  <p class="gold-text">Freshness · Quality · Heritage</p>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '18px';
+      cursor.style.height = '18px';
+      ring.style.width = '54px';
+      ring.style.height = '54px';
+      ring.style.borderColor = 'var(--gold)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+      ring.style.borderColor = 'var(--gold-light)';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = Array.from(entry.target.parentElement.children).indexOf(entry.target) * 80;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
